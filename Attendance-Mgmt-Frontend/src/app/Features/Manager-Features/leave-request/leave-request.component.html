@@ -1,0 +1,51 @@
+
+<div class="page-header">
+  <h2 class="page-title">Leaves</h2>
+
+  <div class="header-actions">
+
+    <input
+      type="text"
+      placeholder="Search employee..."
+      class="search-input"
+      (input)="onSearch($event.target.value)" />
+
+    <button class="filter-btn" (click)="openFilter()">
+      <i class="bi bi-funnel"></i> Filter
+    </button>
+
+  </div>
+</div>
+<div class="filter-overlay" *ngIf="isFilterOpen" (click)="closeFilter()"></div>
+<div class="active-filter-wrap" *ngIf="activeFilters.length">
+
+  <span class="filter-chip" *ngFor="let item of activeFilters">
+    {{ item }}
+  </span>
+
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="leaves"
+  [totalRecords]="total"
+  [pageSize]="pageSize"
+  [pageIndex]="pageIndex"
+  [loading]="loading"
+  [showActions]="showAction"
+  [actions]="['Accept', 'Reject']"
+  (pageChange)="loadLeaves($event)"
+  (actionClick)="handleAction($event)">
+</app-data-table>
+
+<div class="overlay" *ngIf="isFilterOpen" (click)="isFilterOpen = false"></div>
+
+<div class="drawer" [class.open]="isFilterOpen">
+
+  <app-filter-panel
+    [fields]="filterConfig"
+    (apply)="onFilter($event); isFilterOpen = false"
+    (activeFiltersChange)="activeFilters = $event">
+  </app-filter-panel>
+
+</div>

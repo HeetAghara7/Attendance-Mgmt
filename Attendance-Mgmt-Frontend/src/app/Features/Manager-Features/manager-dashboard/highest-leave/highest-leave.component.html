@@ -1,0 +1,16 @@
+<div class="leave-card">
+    <div class="card-header">
+      <h2 class="card-title">Highest Leave in this Month</h2>
+    </div>
+    <div class="leave-list">
+      <div class="leave-item" *ngFor="let emp of leaveList">
+        <div class="avatar">{{ getInitials(emp.name) }}</div>
+        <div class="info">
+          <div class="emp-name">{{ emp.name }}</div>
+          <div class="emp-sub">Total leaves taken</div>
+        </div>
+        <span class="leave-badge">{{ emp.leave }} {{ emp.leave === 1 ? 'day' : 'days' }}</span>
+      </div>
+      <div class="empty" *ngIf="leaveList.length === 0">No data available</div>
+    </div>
+  </div>

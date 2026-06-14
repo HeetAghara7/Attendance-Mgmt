@@ -1,0 +1,81 @@
+
+<div class="login-container">
+
+    <div class="login-left">
+  
+      <div class="login-box">
+  
+        <div class="logo-section">
+          <h1>AttendEase</h1>
+          <p>Attendance Management System</p>
+        </div>
+  
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  
+          <div class="form-group">
+            <label>Email</label>
+  
+            <div class="input-box">
+  
+              <input
+                type="email"
+                placeholder="Enter your email"
+                formControlName="email"
+              />
+            </div>
+  
+            <small
+              *ngIf="email?.invalid && email?.touched"
+              class="error"
+            >
+              Valid email is required
+            </small>
+          </div>
+  
+          <div class="form-group">
+            <label>Password</label>
+  
+            <div class="input-box">
+              <i class="fa fa-lock"></i>
+  
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="Enter your password"
+                formControlName="password"
+              />
+  
+              <i
+                class="fa toggle-password"
+                [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"
+                (click)="togglePassword()"
+              ></i>
+            </div>
+  
+            <small
+              *ngIf="password?.invalid && password?.touched"
+              class="error"
+            >
+              Password is required
+            </small>
+          </div>
+  
+          <button
+            type="submit"
+            [disabled]="loginForm.invalid"
+          >
+            Sign In
+          </button>
+  
+        </form>
+  
+      </div>
+  
+    </div>
+  
+    <div class="login-right">
+  
+     <img src="Images/main.png" alt="main-image">
+  
+    </div>
+  
+  </div>

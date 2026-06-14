@@ -1,0 +1,200 @@
+<div class="dialog-container">
+
+    <div class="dialog-header">
+
+        <div class="title-section">
+
+            <div class="icon-box">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+
+            <div>
+                <h2 class="dialog-title">
+                    Leave Request
+                </h2>
+
+                <p class="dialog-subtitle">
+                    Submit your leave application
+                </p>
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="close-btn"
+            (click)="close()">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+    <form
+        [formGroup]="leaveForm"
+        (ngSubmit)="submit()">
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Reason
+            </label>
+
+            <textarea
+                rows="4"
+                class="form-input"
+                formControlName="reason"
+                placeholder="Enter leave reason">
+            </textarea>
+
+            <div
+                class="error-text"
+                *ngIf="reasonControl?.touched && reasonControl?.errors">
+
+                <span *ngIf="reasonControl?.errors?.['required']">
+                    Reason is required
+                </span>
+
+                <span *ngIf="reasonControl?.errors?.['whitespace']">
+                    Reason cannot be empty spaces
+                </span>
+
+                <span *ngIf="reasonControl?.errors?.['minlength']">
+                    Minimum 5 characters required
+                </span>
+
+                <span *ngIf="reasonControl?.errors?.['maxlength']">
+                    Maximum 250 characters allowed
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Start Date
+            </label>
+
+            <input
+                type="date"
+                class="form-input"
+                formControlName="startDate"
+                [min]="todayDate" />
+
+            <div
+                class="error-text"
+                *ngIf="startDateControl?.touched && startDateControl?.errors">
+
+                <span *ngIf="startDateControl?.errors?.['required']">
+                    Start date is required
+                </span>
+
+            </div>
+
+            <div
+                class="error-text"
+                *ngIf="leaveForm.errors?.['pastStartDate']
+                && startDateControl?.touched">
+
+                Start date cannot be in the past
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label class="form-label">
+                End Date
+            </label>
+
+            <input
+                type="date"
+                class="form-input"
+                formControlName="endDate"
+                [min]="todayDate" />
+
+            <div
+                class="error-text"
+                *ngIf="endDateControl?.touched && endDateControl?.errors">
+
+                <span *ngIf="endDateControl?.errors?.['required']">
+                    End date is required
+                </span>
+
+            </div>
+
+            <div
+                class="error-text"
+                *ngIf="leaveForm.errors?.['invalidDateRange']
+                && endDateControl?.touched">
+
+                End date must be greater than or equal to start date
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label class="form-label">
+                Leave Type
+            </label>
+
+            <select
+                class="form-input"
+                formControlName="leaveType">
+
+                <option value="" selected disabled>
+                    Select leave type
+                </option>
+
+                <option
+                    *ngFor="let type of leaveTypes"
+                    [ngValue]="type.value">
+
+                    {{ type.label }}
+
+                </option>
+
+            </select>
+
+            <div
+                class="error-text"
+                *ngIf="leaveTypeControl?.touched && leaveTypeControl?.errors">
+
+                <span *ngIf="leaveTypeControl?.errors?.['required']">
+                    Leave type is required
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="dialog-actions">
+
+            <button
+                type="button"
+                class="btn-cancel"
+                (click)="close()">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="submit"
+                class="btn-submit">
+
+                <i class="bi bi-send"></i>
+
+                Submit Request
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

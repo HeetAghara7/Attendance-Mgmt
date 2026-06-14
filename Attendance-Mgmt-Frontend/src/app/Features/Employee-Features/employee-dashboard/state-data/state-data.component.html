@@ -1,0 +1,33 @@
+<div class="stats-grid">
+
+  <div class="stat-card success">
+    <div class="stat-title">Available Leave</div>
+    <div class="stat-value">{{ summary.availablePaidLeave }}</div>
+  </div>
+
+  <div class="stat-card danger">
+    <div class="stat-title">Used Leave</div>
+    <div class="stat-value">{{ summary.usedPaidLeave }}</div>
+  </div>
+
+  <div class="stat-card success">
+    <div class="stat-title">Present</div>
+    <div class="stat-value">{{ summary.presentDays }}</div>
+  </div>
+
+  <div class="stat-card danger">
+    <div class="stat-title">Absent</div>
+    <div class="stat-value">{{ summary.absentDays }}</div>
+  </div>
+
+  <div class="stat-card warning">
+    <div class="stat-title">First Half</div>
+    <div class="stat-value">{{ summary.firstHalfDays }}</div>
+  </div>
+
+  <div class="stat-card warning">
+    <div class="stat-title">Second Half</div>
+    <div class="stat-value">{{ summary.secondHalfDays }}</div>
+  </div>
+
+</div>

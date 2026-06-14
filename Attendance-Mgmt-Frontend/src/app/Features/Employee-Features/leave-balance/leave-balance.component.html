@@ -1,0 +1,56 @@
+<div
+  *ngIf="balance.length > 0"
+  class="table-wrapper">
+
+  <div class="table-header">
+
+    <h3>
+      Leave Balance
+    </h3>
+
+  </div>
+
+  <table class="balance-table">
+
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th>Allocated</th>
+        <th>Carry Forward</th>
+        <th>Total Paid Leave</th>
+        <th>Used Paid</th>
+        <th>Used Unpaid</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let item of balance">
+        <td>{{item.year}}</td>
+        <td>
+          {{ item.allocatedPaidLeave }}
+        </td>
+
+        <td>
+          {{ item.carryForwardPaidLeave }}
+        </td>
+
+        <td>
+          {{ item.totalPaidLeave }}
+        </td>
+
+        <td>
+          {{ item.usedPaidLeave }}
+        </td>
+
+        <td>
+          {{ item.usedUnpaidLeave }}
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

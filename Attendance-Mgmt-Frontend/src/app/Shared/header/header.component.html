@@ -1,0 +1,32 @@
+<div class="header">
+
+    <div class="profile-wrapper">
+  
+      <button class="profile-btn" (click)="toggleDropdown($event)">
+  
+        <div class="avatar">
+          {{ getInitials(profile.name) }}
+        </div>
+  
+        <div class="user-info">
+          <span class="name">{{ profile.name }}</span>
+          <span class="email">{{ profile.email }}</span>
+        </div>
+  
+      </button>
+  
+      @if (dropdownOpen) {
+  
+        <div class="dropdown">
+  
+          <button class="dropdown-item" (click)="logout()">
+            Logout
+          </button>
+  
+        </div>
+  
+      }
+  
+    </div>
+  
+  </div>

@@ -1,0 +1,120 @@
+<div class="attendance-page">
+    <div class="top-section">
+      <div class="employee-info">
+        <h2>
+          {{ attendanceData.employeeName }}
+        </h2>
+        <p>
+          Attendance Details
+        </p>
+      </div>
+      <div class="calendar-navigation">
+        <button
+          class="nav-btn"
+          (click)="previousMonth()">
+          &#10094;
+        </button>
+        <span class="month-label">
+          {{ monthLabel }}
+        </span>
+  
+        <button
+          class="nav-btn"
+          (click)="nextMonth()">
+          &#10095;
+        </button>
+
+        <button
+        class="filter-btn"
+        (click)="goBack()">
+        Back
+      </button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-number present-text">
+          {{ attendanceData.presentDays }}
+        </span>
+
+        <span class="stat-label">
+          Present
+        </span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number absent-text"> 
+          {{ attendanceData.absentDays }}
+        </span>
+        <span class="stat-label">
+          Absent
+        </span>
+      </div>
+  
+      <div class="stat-card">
+        <span class="stat-number weekend-text">
+          {{ attendanceData.weekendDays }}
+        </span>
+
+        <span class="stat-label">
+          Weekend
+        </span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number holiday-text">
+          {{ attendanceData.holidayDays }}
+        </span>
+  
+        <span class="stat-label">
+          Holiday
+        </span>
+      </div>
+    </div>
+  
+    <div class="calendar-card">
+      <div class="calendar-grid">
+        <div
+          class="week-header"
+          *ngFor="let day of weekDays">
+          {{ day }}
+        </div>
+        <div
+          class="calendar-cell"
+          *ngFor="let cell of calendarCells"
+          [ngClass]="getStatusClass(cell.day)">
+  
+          <ng-container *ngIf="cell.dayNumber">
+            <span class="day-number">
+              {{ cell.dayNumber }}
+            </span>
+            <span class="attendance-status">
+              {{ cell.day?.status || cell.day?.type ||cell.day?.leave }}
+            </span>
+            <span
+              class="attendance-type"
+              *ngIf="cell.day?.type">
+              {{ cell.day?.type }}
+            </span>
+          </ng-container>
+        </div>
+      </div>
+  
+      <div class="calendar-legend">
+        <div class="legend-item">
+          <span class="legend-dot present-dot"></span>
+          Present
+        </div>
+  
+        <div class="legend-item">
+          <span class="legend-dot absent-dot"></span>
+          Absent
+        </div>
+  
+        <div class="legend-item">
+          <span class="legend-dot weekend-dot"></span>
+          Weekend
+        </div>
+      </div>
+    </div>
+  </div>

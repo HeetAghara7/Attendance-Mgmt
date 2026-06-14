@@ -1,0 +1,111 @@
+
+<div class="ph-container">
+    <div class="ph-header">
+      <div class="ph-title-block">
+        <h2 class="page-title">Public Holiday</h2>   
+        <p class="ph-subtitle">Holidays for {{ selectedYear }}</p>
+      </div>
+      <div class="ph-actions">
+        <div class="year-select-wrapper">
+          <select
+            class="year-select"
+            [(ngModel)]="selectedYear"
+            (change)="onYearChange()"
+          >
+            <option *ngFor="let year of years" [value]="year">
+              {{ year }}
+            </option>
+          </select>
+          <span class="select-icon">
+            <i class="bi bi-chevron-down"></i>
+          </span>
+        </div>
+        <button class="btn-add" (click)="openHolidayDialog()" *ngIf="this.selectedYear>= this.currentyear">
+          <i class="bi bi-plus-lg"></i>
+          Add Holiday
+        </button>
+      </div>
+    </div>
+  
+    <div class="loading-grid" *ngIf="isLoading">
+      <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6]">
+  
+        <div class="sk sk-num"></div>
+  
+        <div class="sk-body">
+          <div class="sk sk-date"></div>
+          <div class="sk sk-name"></div>
+        </div>
+  
+      </div>
+    </div>
+  
+    <div class="count-badge" *ngIf="!isLoading && holidays.length > 0">
+      <span class="count-number">{{ holidays.length }}</span>
+      <span class="count-label">
+        holidays in {{ selectedYear }}
+      </span>
+    </div>
+  
+    <div class="holiday-list" *ngIf="!isLoading">
+      <div
+        class="holiday-card"
+        *ngFor="let holiday of holidays; let i = index"
+      >
+        <div class="holiday-number">
+          <span class="num">{{ i + 1 }}</span>
+        </div>
+        <div class="holiday-date-block">
+          <span class="date-weekday">
+            {{ getDayName(holiday.date) }} , 
+          </span>
+          <span class="date-day">
+            {{ getDay(holiday.date) }}
+          </span>
+          <span class="date-month">
+            {{ getMonthName(holiday.date) }}
+          </span>
+        </div>
+        <div class="holiday-info">
+          <span class="holiday-name">
+            {{ holiday.name }}
+          </span>
+        </div>
+        <button class="remove-holiday" (click)="removeHoliday(holiday.id)">
+            <i class="bi bi-trash"></i>
+        </button>
+      </div>
+  
+      <div
+        class="empty-state"
+        *ngIf="holidays.length === 0 && !isLoading"
+      >
+        <div class="empty-icon">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+        <p class="empty-text">
+          No holidays found for {{ selectedYear }}
+        </p>
+        <button class="btn-add-sm" (click)="openHolidayDialog()" *ngIf="this.selectedYear>= this.currentyear" >
+          <i class="bi bi-plus-lg"></i>
+          Add a Holiday
+        </button>
+      </div>
+    </div>
+  </div>
+
+    <div class="modal" (click)="$event.stopPropagation()">
+  
+      <div class="modal-header">
+        <div class="modal-icon">
+          <i class="bi bi-calendar-plus"></i>
+        </div>
+        <h2 class="modal-title">
+          Add Public Holiday
+        </h2>
+        <button class="modal-close" (click)="openHolidayDialog()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+
+      </div>
+    </div>

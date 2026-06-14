@@ -1,0 +1,61 @@
+<div class="chart-card" *ngIf="pieChartData.datasets.length">
+
+  <div class="card-header">
+    <h2 class="card-title">Attendance Overview</h2>
+  </div>
+
+  <div class="card-body">
+
+    <div class="chart-wrapper">
+      <canvas
+        baseChart
+        [data]="pieChartData"
+        [options]="pieChartOptions"
+        [type]="pieChartType">
+      </canvas>
+
+      <div class="chart-center">
+        <div class="total-count">{{ totalAttendance }}</div>
+        <div class="total-label">Days</div>
+      </div>
+    </div>
+
+    <div class="attendance-list">
+
+      <div class="attendance-row">
+        <div class="left-section">
+          <span class="dot present"></span>
+          <span class="attendance-name">Present</span>
+        </div>
+        <span class="attendance-count">{{ chartData.present }}</span>
+      </div>
+
+      <div class="attendance-row">
+        <div class="left-section">
+          <span class="dot absent"></span>
+          <span class="attendance-name">Absent</span>
+        </div>
+        <span class="attendance-count">{{ chartData.absent }}</span>
+      </div>
+
+      <div class="attendance-row">
+        <div class="left-section">
+          <span class="dot first-half"></span>
+          <span class="attendance-name">First Half</span>
+        </div>
+        <span class="attendance-count">{{ chartData.firstHalf }}</span>
+      </div>
+
+      <div class="attendance-row">
+        <div class="left-section">
+          <span class="dot second-half"></span>
+          <span class="attendance-name">Second Half</span>
+        </div>
+        <span class="attendance-count">{{ chartData.secondHalf }}</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

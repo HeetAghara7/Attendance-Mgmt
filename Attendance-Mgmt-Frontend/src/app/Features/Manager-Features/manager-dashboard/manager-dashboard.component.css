@@ -1,0 +1,25 @@
+.manager-dashboard {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   
+    gap: 20px;
+    align-items: start;
+  }
+  
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  
+  @media (max-width: 768px) {
+    .top-grid,
+    .bottom-grid { grid-template-columns: 1fr; }
+  }

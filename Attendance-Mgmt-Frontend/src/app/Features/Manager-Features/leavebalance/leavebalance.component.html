@@ -1,0 +1,174 @@
+<div class="page-header">
+    <h2 class="page-title">Leave Balance</h2>
+</div>
+<div class="leave-balance-page">
+
+    <div class="filter-card">
+
+        <div class="form-group">
+            <label>Select Employee</label>
+
+            <select
+                class="form-select"
+                [(ngModel)]="selectedEmployeeId">
+
+                <option [ngValue]="0">
+                    -- Select Employee --
+                </option>
+
+                <option
+                    *ngFor="let emp of employees"
+                    [ngValue]="emp.id">
+
+                    {{ emp.name }}
+
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Select Year</label>
+
+            <select
+                class="form-select"
+                [(ngModel)]="selectedYear">
+
+                <option
+                    *ngFor="let year of years"
+                    [ngValue]="year">
+
+                    {{ year }}
+
+                </option>
+            </select>
+        </div>
+
+        <button
+            class="search-btn"
+            (click)="searchLeaveBalance()">
+
+            Search
+
+        </button>
+
+        <button
+            class="filter-btn"
+            (click)="isExportDialogOpen=true">
+            <i class="bi bi-download"></i>
+            Export CSV
+        </button>
+    </div>
+
+    <div
+        *ngIf="balance.length > 0"
+        class="table-wrapper">
+
+        <h3>
+            Leave Balance - {{ employeeName }} ({{ selectedYear }})
+        </h3>
+
+        <table class="balance-table">
+
+            <thead>
+                <tr>
+                    <th>Allocated</th>
+                    <th>Carry Forward</th>
+                    <th>Total Leave</th>
+                    <th>Used Paid</th>
+                    <th>Used Unpaid</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of balance">
+
+                    <td>{{ item.allocatedPaidLeave }}</td>
+
+                    <td>{{ item.carryForwardPaidLeave }}</td>
+
+                    <td>{{ item.totalPaidLeave }}</td>
+
+                    <td>{{ item.usedPaidLeave }}</td>
+
+                    <td>{{ item.usedUnpaidLeave }}</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<div
+    class="dialog-overlay"
+    *ngIf="isExportDialogOpen">
+    <div class="export-dialog">
+        <div class="dialog-header">
+            <h3>Export CSV Report</h3>
+            <button
+                class="close-btn"
+                (click)="isExportDialogOpen = false">
+                ✕
+            </button>
+        </div>
+        <div class="dialog-body">
+            <div class="form-group">
+                <label>Report Type</label>
+                <select
+                    class="form-select"
+                    [(ngModel)]="reportRequest.type">
+                    <option [ngValue]="0">
+                        Attendance Report
+                    </option>
+                    <option [ngValue]="1">
+                        Leave Balance Report
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Select Year</label>
+                <select
+                    class="form-select"
+                    [(ngModel)]="reportRequest.year">
+                    <option
+                        *ngFor="let year of years"
+                        [ngValue]="year">
+                        {{ year }}
+                    </option>
+                </select>
+            </div>
+            <div
+                class="form-group"
+                *ngIf="reportRequest.type === 0">
+                <label>Select Month</label>
+                <select
+                    class="form-select"
+                    [(ngModel)]="reportRequest.month">
+                    <option value="null" selected disabled>
+                        --Select--
+                    </option>
+                    <option
+                        *ngFor="let month of months"
+                        [ngValue]="month.value">
+                        {{ month.label }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="dialog-footer">
+            <button
+                class="cancel-btn"
+                (click)="isExportDialogOpen = false">
+                Cancel
+            </button>
+            <button
+                class="export-btn"
+                (click)="exportCsv()">
+                Export
+            </button>
+        </div>
+    </div>
+</div>

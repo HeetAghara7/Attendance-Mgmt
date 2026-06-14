@@ -1,0 +1,194 @@
+.table-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  
+  .table-header h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+  }
+  
+  .employee-year {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+  
+  .leave-balance-page {
+    padding: 24px;
+  }
+  
+  .filter-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+  }
+  
+  .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .form-select {
+    height: 42px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  
+  .search-btn {
+    height: 42px;
+    border: none;
+    border-radius: 8px;
+    padding: 0 22px;
+    background: #534AB7;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .search-btn:hover {
+    opacity: 0.9;
+  }
+  
+  .leave-balance-page {
+    padding: 20px;
+  }
+  
+  .filter-card {
+    display: flex;
+    gap: 16px;
+    align-items: end;
+    flex-wrap: wrap;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 220px;
+  }
+  
+  .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+  }
+  
+  .form-select {
+    height: 42px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  
+  .form-select:focus {
+    border-color: #4f46e5;
+  }
+  
+  .search-btn {
+    height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .search-btn:hover {
+    background: #4338ca;
+  }
+  
+  .table-wrapper {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    padding: 20px;
+    overflow-x: auto;
+  }
+  
+  .table-wrapper h3 {
+    margin-bottom: 16px;
+    color: #111827;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  
+  .balance-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .balance-table thead {
+    background: #f3f4f6;
+  }
+  
+  .balance-table th {
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+    border-bottom: 1px solid #d1d5db;
+  }
+  
+  .balance-table td {
+    padding: 14px;
+    font-size: 14px;
+    color: #4b5563;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  
+  .balance-table tbody tr:hover {
+    background: #f9fafb;
+  }
+  
+  .balance-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  @media (max-width: 768px) {
+    .filter-card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .form-group {
+      width: 100%;
+    }
+    .search-btn {
+      width: 100%;
+    }
+    .balance-table th,
+    .balance-table td {
+      padding: 10px;
+      font-size: 12px;
+    }
+  }

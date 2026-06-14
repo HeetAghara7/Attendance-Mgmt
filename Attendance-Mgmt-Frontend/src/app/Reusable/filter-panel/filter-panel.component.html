@@ -1,0 +1,148 @@
+<div class="fp-wrap" *ngIf="form" [formGroup]="form">
+
+    <div class="fp-header">
+      <div class="fp-header-left">
+        <div class="fp-header-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+        </div>
+        <div>
+          <div class="fp-title">Filters</div>
+          <div class="fp-subtitle">Refine your results</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fp-body">
+  
+      <ng-container *ngFor="let field of fields">
+  
+ 
+        <div class="fp-section" *ngIf="field.type === 'text'">
+          <label class="fp-section-label" [for]="field.key">{{ field.label }}</label>
+          <div class="fp-search-wrap">
+            <svg class="fp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              class="fp-input"
+              type="text"
+              [id]="field.key"
+              [formControlName]="field.key"
+              [placeholder]="field.placeholder || 'Search…'"
+            />
+          </div>
+        </div>
+  
+
+        <div class="fp-section" *ngIf="field.type === 'select'">
+          <label class="fp-section-label" [for]="field.key">{{ field.label }}</label>
+          <div class="fp-select-wrap">
+            <select class="fp-select" [id]="field.key" [formControlName]="field.key">
+              <option  disabled value="">
+                ---Select---
+              </option>
+              <option *ngFor="let opt of field.options" [ngValue]="opt.value">
+                {{ opt.label }}
+              </option>
+            </select>
+            <svg class="fp-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+  
+
+        <div class="fp-section" *ngIf="field.type === 'date'">
+          <label class="fp-section-label" [for]="field.key">{{ field.label }}</label>
+          <input
+            class="fp-input"
+            type="text"
+            [id]="field.key"
+            [formControlName]="field.key"
+            [placeholder]="field.placeholder || 'Search…'"
+          />
+        </div>
+  
+
+        <div class="fp-section" *ngIf="field.type === 'daterange'">
+          <span class="fp-section-label">{{ field.label }}</span>
+          <div class="fp-date-grid">
+            <div>
+              <label class="fp-date-sub-label" [for]="field.key + '_from'">From</label>
+              <input
+                class="fp-input fp-date"
+                type="date"
+                [id]="field.key + '_from'"
+                [formControlName]="field.key + '_from'"
+              />
+            </div>
+            <div>
+              <label class="fp-date-sub-label" [for]="field.key + '_to'">To</label>
+              <input
+                class="fp-input fp-date"
+                type="date"
+                [id]="field.key + '_to'"
+                [formControlName]="field.key + '_to'"
+              />
+            </div>
+          </div>
+        </div>
+  
+
+        <div class="fp-section" *ngIf="field.type === 'toggle'">
+          <div class="fp-toggle-row">
+            <div class="fp-toggle-info">
+              <div class="fp-toggle-title">{{ field.label }}</div>
+              <div class="fp-toggle-desc" *ngIf="field.description">{{ field.description }}</div>
+            </div>
+            <label class="fp-toggle" [for]="field.key">
+              <input
+                type="checkbox"
+                [id]="field.key"
+                [formControlName]="field.key"
+              />
+              <span class="fp-toggle-track">
+                <span class="fp-toggle-thumb"></span>
+              </span>
+            </label>
+          </div>
+          <label class="fp-toggle" [for]="field.key">
+            <input
+              type="checkbox"
+              [id]="field.key"
+              [formControlName]="field.key"
+            />
+            <span class="fp-toggle-track">
+              <span class="fp-toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+  
+      </ng-container>
+  
+    </div>
+  
+
+    <div class="fp-footer">
+      <button class="fp-btn fp-btn-clear" type="button" (click)="onReset()">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Clear all
+      </button>
+      <button class="fp-btn fp-btn-apply" type="button" (click)="onApply()">
+        <i class="bi bi-check-lg"></i>
+        Apply
+      </button>
+    </div>
+  
+  </div>
+
+
+

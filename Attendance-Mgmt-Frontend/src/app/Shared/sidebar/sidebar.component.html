@@ -1,0 +1,110 @@
+<div class="sidebar">
+
+  <div class="logo-section">
+    <h2 class="logo">AttendEase</h2>
+
+    <button class="close-btn" (click)="closeSidebar()">
+      ✕
+    </button>
+  </div>
+
+  <nav class="nav-menu">
+
+    @if (isManager) {
+
+    <a
+      [routerLink]="APP_ROUTES.MANAGER_DASHBOARD"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Dashboard</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.MANAGER_EMPLOYEES"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Employees</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.MANAGER_PUBLICHOLIDAY"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Public Holiday</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.MANAGER_LEAVEREQUEST"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Leave Requests</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.MANAGER_LEAVEBALANCE"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Leave Balance</span>
+    </a>
+    <a
+      [routerLink]="APP_ROUTES.ALLATTENDANCEREGULARIZED"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Regularize Requests</span>
+    </a>
+
+    }
+
+    @if (isEmploye) {
+
+    <a
+      [routerLink]="APP_ROUTES.EMPLOYEE_DASHBOARD"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Dashboard</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.EMPLOYEE_ATTENDANCE"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Attendance</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.LEAVE"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Leaves</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.EMPLOYEE_LEAVEBALANCE"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Leave Balance</span>
+    </a>
+
+    <a
+      [routerLink]="APP_ROUTES.ATTENDANCEREGULARIZED"
+      routerLinkActive="active-link"
+      class="nav-item">
+
+      <span>Regularize Requests</span>
+    </a>
+
+    }
+
+  </nav>
+
+</div>

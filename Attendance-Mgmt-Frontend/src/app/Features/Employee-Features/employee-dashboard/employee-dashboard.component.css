@@ -1,0 +1,27 @@
+  .dashboard-page {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #f5f6fa;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch; 
+  }
+  
+  @media (max-width: 992px) {
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  
+    .dashboard-page {
+      padding: 16px;
+    }
+  }

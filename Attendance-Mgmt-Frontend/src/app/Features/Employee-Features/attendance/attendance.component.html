@@ -1,0 +1,203 @@
+<div class="att-page">
+
+  <div class="today-alert" *ngIf="todayDay">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
+    </svg>
+    Today is a working day. You have not marked attendance yet.
+    <button class="alert-mark-btn" (click)="openToday($event)">Mark now</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-num present-color">{{ presentCount }}</span>
+      <span class="stat-label">Present</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num absent-color">{{ absentCount }}</span>
+      <span class="stat-label">Absent</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num weekend-color">{{ weekendCount }}</span>
+      <span class="stat-label">Weekends</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num holiday-color">{{ holidayCount }}</span>
+      <span class="stat-label">Holidays</span>
+    </div>
+  </div>
+
+  <div class="cal-card" #calCard>
+
+    <div class="cal-header">
+      <button class="nav-btn" (click)="prevMonth()" aria-label="Previous month">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <span class="cal-month-label">{{ monthLabel }}</span>
+      <button class="nav-btn" (click)="nextMonth()" aria-label="Next month">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cal-loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <span>Loading attendance…</span>
+    </div>
+
+    <ng-container *ngIf="!loading">
+
+      <div class="cal-grid" #calGrid>
+
+        <div
+          class="week-header"
+          *ngFor="let h of weekHeaders"
+          [class.weekend-header]="h === 'Sat' || h === 'Sun'">
+          {{ h }}
+        </div>
+
+        <div
+          class="cal-cell"
+          *ngFor="let cell of calendarCells; let i = index"
+          [ngClass]="getCellClass(cell)"
+          [class.clickable]="cell.day && cell.day.dayType !== dayType.WeekEnd"
+          [class.active-cell]="selectedDay && cell.day?.date === selectedDay.date"
+          (click)="onCellClick(cell, $event)">
+
+          <ng-container *ngIf="cell.dayNumber">
+            <span class="cell-day-num">{{ cell.dayNumber }}</span>
+            <span class="cell-label">{{ getCellLabel(cell) }}</span>
+            <span class="att-type-badge" *ngIf="cell.day?.attendanceType">
+              {{ cell.day!.attendanceType }}
+            </span>
+            <span class="att-type-badge"
+              *ngIf="cell.day?.dayType == dayType.PublicHoliday">
+              Holiday
+            </span>
+          </ng-container>
+
+        </div>
+
+      </div>
+
+      <div class="cal-legend">
+        <div class="legend-item">
+          <span class="legend-dot dot-present"></span> Present
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot dot-absent"></span> Absent
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot dot-today"></span> Today
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot dot-weekend"></span> Weekend
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot dot-holiday"></span> Holiday
+        </div>
+      </div>
+
+    </ng-container>
+  </div>
+
+  <div class="tt-backdrop" *ngIf="selectedDay" (click)="closeDetail()"></div>
+
+  <div
+    class="tt-popup"
+    *ngIf="selectedDay"
+    [style.top.px]="tooltipY"
+    [style.left.px]="tooltipX"
+    [class.tt-above]="tooltipAbove">
+
+    <div class="tt-arrow" [class.tt-arrow-below]="tooltipAbove"></div>
+
+    <div class="tt-header">
+      <div class="tt-date">
+        {{ selectedDay!.date | date: 'd MMM yyyy' }}
+        <span class="tt-daytype">{{ selectedDay!.dayType }}</span>
+      </div>
+      <button class="tt-close" (click)="closeDetail()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="tt-body">
+
+      <div class="tt-row" *ngIf="selectedDay.status">
+        <span class="tt-key">Status</span>
+        <span
+          class="tt-badge"
+          [class.badge-present]="selectedDay!.status === 'Present'"
+          [class.badge-absent]="selectedDay!.status === 'Absent'"
+          [class.badge-unmarked]="!selectedDay!.status">
+          {{ selectedDay!.status }}
+        </span>
+      </div>
+
+      <div class="tt-row" *ngIf="selectedDay!.attendanceType">
+        <span class="tt-key">Type</span>
+        <span class="tt-val">
+          {{ selectedDay!.attendanceType === 'WFH' ? 'Work From Home' :
+          'Work From Office' }}
+        </span>
+      </div>
+
+      <div class="tt-row" *ngIf="selectedDay!.holidayName">
+        <span class="tt-key">Holiday</span>
+        <span class="tt-val">{{ selectedDay!.holidayName }}</span>
+      </div>
+      <button
+        *ngIf="selectedDay.isEditable"
+        class="regularize-btn"
+        (click)="onRegularize()">
+        Regularize
+      </button>
+
+      <div class="tt-mark-form" *ngIf="selectedDay.isMarkable">
+        <p class="tt-info">Mark your attendance for today.</p>
+
+        <div class="form-group">
+          <label class="form-label">Attendance Status</label>
+          <select class="form-select" [(ngModel)]="selectedStatusenum">
+            <option [ngValue]="AttendanceStatusEnum.Present">Present</option>
+            <option [ngValue]="AttendanceStatusEnum.Absent">Absent</option>
+            <option
+              [ngValue]="AttendanceStatusEnum.FirstHalf">FirstHalf</option>
+            <option
+              [ngValue]="AttendanceStatusEnum.SecondHalf">SecondHalf</option>
+          </select>
+        </div>
+
+        <div class="form-group"
+          *ngIf="selectedStatusenum !== AttendanceStatusEnum.Absent">
+          <label class="form-label">Attendance Type</label>
+          <select class="form-select" [(ngModel)]="selectedTypeEnum">
+            <option [ngValue]="AttendanceTypeenum.WFO">Work From Office</option>
+            <option [ngValue]="AttendanceTypeenum.WFH">Work From Home</option>
+          </select>
+        </div>
+
+        <button class="submit-btn" (click)="markAttendance()">Submit
+          Attendance</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

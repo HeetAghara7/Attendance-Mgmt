@@ -1,0 +1,91 @@
+<div class="dialog-container">
+    <div class="dialog-header">
+        <div class="title-section">
+            <div class="icon-box">
+                <i class="bi bi-calendar-plus"></i>
+            </div>
+            <div>
+                <h2 class="dialog-title">
+                    Add Public Holiday
+                </h2>
+                <p class="dialog-subtitle">
+                    Create a holiday for employees
+                </p>
+            </div>
+        </div>
+        <button
+            type="button"
+            class="close-btn"
+            (click)="close()">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <form
+        [formGroup]="holidayForm"
+        (ngSubmit)="submit()">
+        <div class="form-group">
+
+            <label class="form-label">
+                Holiday Name
+            </label>
+
+            <input
+                type="text"
+                class="form-input"
+                formControlName="name"
+                placeholder="Enter holiday name"
+                maxlength="20" />
+
+            <div
+                class="error-text"
+                *ngIf="nameControl?.touched && nameControl?.errors">
+                <span *ngIf="nameControl?.errors?.['required']">
+                    Holiday name is required
+                </span>
+                <span *ngIf="nameControl?.errors?.['minlength']">
+                    Minimum 2 characters required
+                </span>
+                <span *ngIf="nameControl?.errors?.['maxlength']">
+                    Maximum 50 characters allowed
+                </span>
+                <span *ngIf="nameControl?.errors?.['pattern']">
+                    Only letters are allowed
+                </span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">
+                Holiday Date
+            </label>
+            <input
+                type="date"
+                class="form-input"
+                formControlName="date"
+                [min]="minDate"
+                [max]="maxDate" />
+            <div
+                class="error-text"
+                *ngIf="dateControl?.touched && dateControl?.errors">
+                <span *ngIf="dateControl?.errors?.['required']">
+                    Date is required
+                </span>
+            </div>
+        </div>
+        <div class="dialog-actions">
+            <button
+                type="button"
+                class="btn-cancel"
+                (click)="close()">
+                Cancel
+            </button>
+            <button
+                type="submit"
+                class="btn-submit">
+                <i class="bi bi-plus-lg"></i>
+                Add Holiday
+            </button>
+        </div>
+    </form>
+</div>

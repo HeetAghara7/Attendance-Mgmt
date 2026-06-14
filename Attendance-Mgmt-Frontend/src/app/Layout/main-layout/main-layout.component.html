@@ -1,0 +1,22 @@
+<div class="layout">
+
+    <app-sidebar
+      class="sidebar"
+      [class.sidebar-open]="isSidebarOpen">
+    </app-sidebar>
+  
+    @if (isSidebarOpen) {
+      <div class="overlay" (click)="closeSidebar()"></div>
+    }
+  
+    <div class="main">
+  
+      <app-header></app-header>
+  
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+  
+    </div>
+  
+  </div>

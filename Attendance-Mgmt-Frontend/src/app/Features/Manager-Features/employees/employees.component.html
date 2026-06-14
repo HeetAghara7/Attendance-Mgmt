@@ -1,0 +1,50 @@
+<div class="page-header">
+  <h2 class="page-title">Employee</h2>   
+  <div class="header-actions">
+    <button class="filter-btn" (click)="isFilterOpen = true">
+      <i class="bi bi-funnel"></i> Filter
+    </button>
+
+    <button class="filter-btn" (click)="openAddEmployee()">
+      <i class="bi bi-plus-lg"></i>
+      Add Employee
+    </button>
+  </div>
+</div>
+<div class="active-filter-wrap" *ngIf="activeFilters.length">
+
+  <span class="filter-chip" *ngFor="let item of activeFilters">
+    {{ item }}
+  </span>
+
+</div>
+<div class="filter-overlay" *ngIf="isFilterOpen" (click)="closeFilter()"></div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="users"
+  [totalRecords]="total"
+  [pageSize]="pageSize"
+  [pageIndex]="pageIndex"
+  [showActions]="true"
+  [actions]="['Delete']"
+  [rowClickable]="true"
+  (pageChange)="loadUsers($event)"
+  (sortChange)="loadUsers($event)"
+  (actionClick)="handleAction($event)"
+  (rowClick)="viewEmployee($event)">
+</app-data-table>
+
+
+
+<div class="overlay" *ngIf="isFilterOpen" (click)="isFilterOpen = false"></div>
+
+<div class="drawer" [class.open]="isFilterOpen">
+
+  <app-filter-panel
+    [fields]="filterConfig"
+    (apply)="onFilter($event); isFilterOpen = false"
+    (activeFiltersChange)="activeFilters = $event">
+  </app-filter-panel>
+
+</div>

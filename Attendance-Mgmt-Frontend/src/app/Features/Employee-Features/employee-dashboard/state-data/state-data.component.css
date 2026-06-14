@@ -1,0 +1,66 @@
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+  
+  .stat-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px 16px 16px;
+    border: 1px solid #ececec;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  }
+  
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+  
+  .stat-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  
+  .stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    color: #1a1a1a;
+  }
+  
+  .stat-card.success .stat-value { color: #2e7d32; }
+  .stat-card.danger  .stat-value { color: #c62828; }
+  .stat-card.warning .stat-value { color: #e65100; }
+  
+  @media (max-width: 1200px) {
+    .stats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .stat-value {
+      font-size: 28px;
+    }
+  }

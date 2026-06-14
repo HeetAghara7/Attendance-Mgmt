@@ -1,0 +1,143 @@
+<div class="dialog-container">
+
+    <div class="dialog-header">
+  
+      <div class="title-section">
+  
+        <div class="icon-box">
+            <i class="bi bi-pencil-square"></i>
+        </div>
+  
+        <div>
+          <h2 class="dialog-title">Attendance Regularize</h2>
+  
+          <p class="dialog-subtitle">
+            Update attendance request
+          </p>
+        </div>
+  
+      </div>
+  
+      <button class="close-btn" (click)="close()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+  
+    </div>
+  
+    <form [formGroup]="regularizeForm">
+
+        <div class="form-group">
+      
+          <label class="form-label">Date</label>
+      
+          <input
+            type="text"
+            class="form-input"
+            [value]="data.date"
+            readonly>
+      
+        </div>
+      
+      
+        <div class="double-row">
+      
+          <div class="half-field">
+      
+            <label class="form-label">Current Status</label>
+      
+            <input
+              type="text"
+              class="form-input"
+              [value]="data.status"
+              readonly>
+      
+          </div>
+      
+          <div class="half-field">
+      
+            <label class="form-label">Requested Status</label>
+      
+            <select
+              class="form-input"
+              formControlName="requestedStatus">
+      
+              <option value="">Select Status</option>
+      
+              <option
+                *ngFor="let status of statusOptions"
+                [value]="status">
+      
+                {{ status }}
+      
+              </option>
+      
+            </select>
+      
+            <div
+              class="error-text"
+              *ngIf="regularizeForm.get('requestedStatus')?.touched &&
+                     regularizeForm.get('requestedStatus')?.invalid">
+      
+              Status is required
+      
+            </div>
+      
+          </div>
+      
+        </div>
+      
+      
+        <div class="double-row">
+      
+          <div class="half-field">
+      
+            <label class="form-label">Current Type</label>
+      
+            <input
+              type="text"
+              class="form-input"
+              [value]="data.attendanceType"
+              readonly>
+          </div>
+          <div class="half-field">
+            <label class="form-label">Requested Type</label>
+            <select
+              class="form-input"
+              formControlName="requestedType">
+              <option value="">Select Type</option>
+              <option
+                *ngFor="let type of typeOptions"
+                [value]="type">
+                {{ type }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <textarea
+            rows="3"
+            class="form-input"
+            formControlName="reason">
+          </textarea>  
+          <div
+            class="error-text"
+            *ngIf="regularizeForm.get('reason')?.touched &&
+                   regularizeForm.get('reason')?.invalid">   
+            Reason is required     
+          </div>    
+        </div>     
+      </form> 
+    <div class="dialog-actions">
+      <button
+        class="btn-cancel"
+        (click)="close()">
+        Cancel
+      </button>
+      <button
+        class="btn-submit"
+        (click)="submit()">
+        Submit Request
+      </button>
+    </div>
+  </div>

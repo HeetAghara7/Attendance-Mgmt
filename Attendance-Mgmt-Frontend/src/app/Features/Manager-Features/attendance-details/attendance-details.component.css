@@ -1,0 +1,342 @@
+:host {
+  --present-bg:    #EAF3DE;
+  --present-color: #3B6D11;
+  --present-border:#C0DD97;
+  --absent-bg:     #FCEBEB;
+  --absent-color:  #A32D2D;
+  --absent-border: #F7C1C1;
+  --today-bg:      #EBF4FF;
+  --today-color:   #185FA5;
+  --today-border:  #185FA5;
+  --weekend-bg:    #F3F3F3;
+  --weekend-color: #888;
+  --weekend-border:#E0E0E0;
+  --holiday-bg:    #aecaee;
+  --holiday-color: #24211e;
+  --holiday-border:#FAD990;
+  --future-bg:     #FAFAFA;
+  --future-color:  #BDBDBD;
+  --future-border: #EEEEEE;
+  --primary:       #534AB7;
+  --primary-dark:  #3C3489;
+  --primary-light: #EEEDFE;
+  --text:          #1A1A2E;
+  --text-secondary:#5C5C70;
+  --border:        #E2E2EA;
+  --surface:       #ffffff;
+  --radius:        12px;
+  --ease:          0.18s ease;
+  --leave-half-color: #FCEBEB;
+  --leave-half-accent: #A32D2D;
+}
+  .attendance-page {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  
+  .top-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .employee-info h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  
+  .employee-info p {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  
+  .calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .nav-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .month-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .stat-number {
+    font-size: 30px;
+    font-weight: 700;
+  }
+  
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  
+  .present-text {
+    color: var(--present-color);
+  }
+  
+  .absent-text {
+    color: var(--absent-color);
+  }
+  
+  .weekend-text {
+    color: #8B5E00;
+  }
+  
+  .holiday-text {
+    color: #185FA5;
+  }
+  
+  .calendar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  
+  .week-header {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding-bottom: 8px;
+  }
+  
+  .calendar-cell {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+    box-sizing: border-box;
+  }
+  
+  .day-number {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .attendance-status {
+    font-size: 10px;
+    font-weight: 600;
+  }
+  
+  .attendance-type {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.08);
+    padding: 2px 4px;
+    border-radius: 4px;
+  }
+  
+  .present {
+    background: var(--present-bg);
+    border-color: var(--present-border);
+    color: var(--present-color);
+  }
+  
+  .absent {
+    background: var(--absent-bg);
+    border-color: var(--absent-border);
+    color: var(--absent-color);
+  }
+  
+  .weekend {
+    background: var(--weekend-bg);
+    border-color: var(--weekend-border);
+    color: var(--weekend-color);
+  }
+  
+  .calendar-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+  }
+  
+  .present-dot {
+    background: var(--present-bg);
+    border: 1px solid var(--present-border);
+  }
+  
+  .absent-dot {
+    background: var(--absent-bg);
+    border: 1px solid var(--absent-border);
+  }
+  
+  .weekend-dot {
+    background: var(--weekend-bg);
+    border: 1px solid var(--weekend-border);
+  }
+  .cell-present {
+    background: var(--present-bg);
+    border-color: var(--present-border);
+    color: var(--present-color);
+  }
+  
+  .cell-absent {
+    background: var(--absent-bg);
+    border-color: var(--absent-border);
+    color: var(--absent-color);
+  }
+  
+  .cell-weekend {
+    background: var(--weekend-bg);
+    border-color: var(--weekend-border);
+    color: var(--weekend-color);
+  }
+  
+  .cell-empty {
+    background: transparent;
+    border: none;
+  }
+  .cell-first-half-leave {
+    background: linear-gradient(
+      to bottom,
+      var(--leave-half-color) 50%,
+      transparent 50%
+    );
+  }
+  .cell-second-half-leave {
+    background: linear-gradient(
+      to top,
+      var(--leave-half-color) 50%,
+      transparent 50%
+    );
+  }
+  .cell-present.cell-first-half-leave {
+    background: linear-gradient(
+      to bottom,
+      #f8caca 50%,
+      var(--present-bg) 50%
+    );
+  }
+  
+  .cell-present.cell-second-half-leave {
+    background: linear-gradient(
+      to top,
+      #f8caca 50%,
+      var(--present-bg) 50%
+    );
+  }
+  .cell-first-half-leave,
+  .cell-second-half-leave {
+    border-color: var(--absent-border);
+  }
+  .cell-first-half-present.cell-second-half-leave {
+    background: linear-gradient(
+      to top,
+      var(--leave-half-color) 50%,
+      var(--present-bg) 50%
+    );
+  
+    border-color: var(--present-border);
+    color: var(--present-color);
+  }
+  
+  .cell-second-half-present.cell-first-half-leave {
+    background: linear-gradient(
+      to bottom,
+      var(--leave-half-color) 50%,
+      var(--present-bg) 50%
+    );
+  
+    border-color: var(--present-border);
+    color: var(--present-color);
+  }
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 9px 18px;
+    background: #534AB7;
+    color: #EEEDFE;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  
+  .back-btn:hover {
+    background: var(--primary-dark);
+  }
+  
+  @media (max-width: 768px) {
+  
+    .stats-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .calendar-grid {
+      gap: 4px;
+    }
+  
+    .attendance-type {
+      display: none;
+    }
+  
+  }

@@ -1,0 +1,141 @@
+<div class="table-wrapper">
+
+    @if (loading) {
+    <div class="loader">Loading...</div>
+    }
+
+    <table class="table" *ngIf="!loading">
+
+        <thead>
+            <tr>
+                @for (col of columns; track col.key) {
+                <th (click)="col.sortable && onSort(col)">
+                    {{ col.label }}
+
+                    @if (col.sortable) {
+                    <span>
+                        {{ currentSortBy === col.key
+                        ? (currentSortDir === sortingDirection.ASC ? '↑' : '↓')
+                        : '↕' }}
+                    </span>
+                    }
+                </th>
+                }
+
+                @if (showActions) {
+                <th>Actions</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (row of data; track row.id) {
+            <tr  (click)="onRowClick(row.id)">
+
+                @for (col of columns; track col.key) {
+                <td>
+
+                    @if (col.key === 'isActive') {
+                    <span class="status-badge"
+                        [ngClass]="row[col.key] ? 'badge-active' : 'badge-inactive'">
+
+                        <span class="status-dot"></span>
+
+                        {{ row[col.key] ? 'Active' : 'Inactive' }}
+                    </span>
+                    }
+                    @else if (col.label === 'Status' ) {
+
+                        <span
+                          class="status-badge"
+                          [ngClass]="getStatusClass(row[col.key])"
+                        >
+                          {{ row[col.key] }}
+                        </span>
+                        
+                        }
+
+                    @else {
+                    {{ row[col.key] ?? '-' }}
+                    }
+
+                </td>
+                }
+
+                @if (showActions) {
+                    <div class="action-menu">
+
+                        <button
+                            class="menu-btn"
+                            (click)="toggleMenu(row.id); $event.stopPropagation()">
+                            ⋮
+                        </button>
+                    
+                        @if (openMenuId === row.id) {
+                    
+                        <div class="menu-popup">
+                    
+                            @for (action of actions; track action) {
+                    
+                            <div
+                                class="menu-option"
+                                [class.danger]="action === 'Delete'"
+                                (click)="onAction(action, row.id); $event.stopPropagation() " >
+                    
+                                {{ action }}
+                    
+                            </div>
+                    
+                            }
+                    
+                        </div>
+                    
+                        }
+                    
+                    </div>
+                }
+
+            </tr>
+            }
+
+            @if (data.length === 0) {
+            <tr>
+                <td [attr.colspan]="columns.length + (showActions ? 1 : 0)">
+                    No records found
+                </td>
+            </tr>
+            }
+        </tbody>
+
+    </table>
+
+    @if (showPagination) {
+    <div class="pagination">
+
+        <button (click)="prev()" [disabled]="pageIndex === 0">
+            Prev
+        </button>
+
+        <span>
+            {{ pageIndex * pageSize + 1 }} -
+            {{ Math.min((pageIndex + 1) * pageSize, totalRecords) }}
+            of {{ totalRecords }}
+        </span>
+
+        <button
+            (click)="next()"
+            [disabled]="(pageIndex + 1) * pageSize >= totalRecords">
+            Next
+        </button>
+
+        <select [value]="pageSize" (change)="changeSize($event)">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+        </select>
+
+    </div>
+    }
+
+</div>

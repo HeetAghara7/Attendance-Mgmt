@@ -1,0 +1,25 @@
+<div class="pending-card">
+    <div class="card-header">
+      <h2 class="card-title">Pending Leave Request</h2>
+      <button *ngIf="pendingLeaves.length > 0" class="view-all-btn" (click)="viewall()">
+        View All
+      </button>  
+    </div>
+    <div class="pending-list">
+      <div class="pending-item" *ngFor="let leave of pendingLeaves">
+        <div class="date-block">
+          <div class="date-day">{{ leave.startDate | date:'dd' }}</div>
+          <div class="date-mon">{{ leave.startDate | date:'MMM' }}</div>
+        </div>
+        <div class="info">
+          <div class="emp-name">{{ leave.name }}</div>
+          <div class="date-range">
+            {{ leave.startDate | date:'dd MMM' }} – {{ leave.endDate | date:'dd MMM yyyy' }}
+          </div>
+          <span class="type-badge">{{ leave.leaveType ?? 'Pending' }}</span>
+        </div>
+        <span class="days-pill">{{ leave.totalDays }} {{ leave.totalDays === 1 ? 'day' : 'days' }}</span>
+      </div>
+      <div class="empty" *ngIf="pendingLeaves.length === 0">No pending leave Request</div>
+    </div>
+  </div>

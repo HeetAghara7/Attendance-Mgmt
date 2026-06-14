@@ -1,0 +1,74 @@
+<div class="dialog-container">
+    <div class="dialog-header">
+        <div class="title-section">
+            <div class="icon-box">
+                <i
+                    class="bi"
+                    [ngClass]="data.action === 'approve'
+                    ? 'bi-check-circle'
+                    : 'bi-x-circle'">
+                </i>
+            </div>
+            <div>
+                <h2 class="dialog-title">
+                    {{ data.action === 'approve'
+                    ? 'Approve Leave'
+                    : 'Reject Leave' }}
+                </h2>
+            </div>
+        </div>
+        <button
+            type="button"
+            class="close-btn"
+            (click)="close()">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+    <form
+        [formGroup]="leaveActionForm"
+        (ngSubmit)="submit()">
+        <div class="form-group">
+            <label class="form-label">
+                 Comment
+            </label>
+            <textarea
+                rows="4"
+                class="form-input"
+                formControlName="managerComment"
+                placeholder="comment (Optional)">
+            </textarea>
+            <div
+                class="error-text"
+                *ngIf="managerCommentControl?.touched
+                    && managerCommentControl?.errors">
+                <span *ngIf="managerCommentControl?.errors?.['maxlength']">
+                    Maximum 250 characters allowed
+                </span>
+                <span *ngIf="managerCommentControl?.errors?.['pattern']">
+                    Only whitespace is not allowed
+                </span>
+            </div>
+        </div>
+        <div class="dialog-actions">
+            <button
+                type="button"
+                class="btn-cancel"
+                (click)="close()">
+                Cancel
+            </button>
+            <button
+                type="submit"
+                class="btn-submit">
+                <i
+                    class="bi"
+                    [ngClass]="data.action === 'approve'
+                    ? 'bi-check-lg'
+                    : 'bi-x-lg'">
+                </i>
+                {{ data.action === 'approve'
+                ? 'Approve'
+                : 'Reject' }}
+            </button>
+        </div>
+    </form>
+</div>
